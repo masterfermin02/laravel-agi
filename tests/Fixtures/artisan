@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// A minimal Laravel application with the package installed, so that tests can
+// run its commands in real processes.
+
+use Fperdomo\LaravelAgi\AgiServiceProvider;
+use Illuminate\Contracts\Console\Kernel;
+use Orchestra\Testbench\Foundation\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\Console\Output\ConsoleOutput;
+
+require __DIR__.'/../../vendor/autoload.php';
+
+define('ARTISAN_BINARY', __FILE__);
+
+$app = Application::create(
+    resolvingCallback: static function ($app): void {
+        $app->booting(static fn () => $app['config']->set([
+            'app.name' => 'Fixture',
+            'logging.default' => 'null',
+            'agi.routes' => __DIR__.'/routes.php',
+            'agi.temp_dir' => sys_get_temp_dir(),
+        ]));
+    },
+    options: ['extra' => ['providers' => [AgiServiceProvider::class], 'dont-discover' => ['*']]],
+);
+
+exit($app->make(Kernel::class)->handle(new ArgvInput, new ConsoleOutput));

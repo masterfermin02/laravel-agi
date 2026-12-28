@@ -1,0 +1,72 @@
+{
+    "name": "fperdomo/laravel-agi",
+    "description": "Laravel integration for php-agi: build Asterisk AGI, FastAGI and AMI applications with handlers, Artisan commands and events.",
+    "keywords": ["laravel", "asterisk", "agi", "fastagi", "ami", "phpagi", "voip", "ivr", "telephony"],
+    "homepage": "https://github.com/masterfermin02/laravel-agi",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Fermin Perdomo",
+            "homepage": "https://fperdomo.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-sockets": "*",
+        "fperdomo/php-agi": "^2.0",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "symfony/var-dumper": "^7.2|^8.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.26",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^4.1"
+    },
+    "suggest": {
+        "ext-pcntl": "Lets agi:serve and ami:listen shut down gracefully on SIGINT and SIGTERM."
+    },
+    "autoload": {
+        "psr-4": {
+            "Fperdomo\\LaravelAgi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fperdomo\\LaravelAgi\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "pint",
+        "test:lint": "pint --test",
+        "test:stan": "phpstan analyse --memory-limit=512M",
+        "test:unit": "pest",
+        "test": [
+            "@test:lint",
+            "@test:stan",
+            "@test:unit"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Fperdomo\\LaravelAgi\\AgiServiceProvider"
+            ],
+            "aliases": {
+                "AgiRoute": "Fperdomo\\LaravelAgi\\Facades\\AgiRoute",
+                "Ami": "Fperdomo\\LaravelAgi\\Facades\\Ami"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

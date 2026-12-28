@@ -1,0 +1,23 @@
+<?php
+
+namespace {{ namespace }};
+
+use Fperdomo\LaravelAgi\Contracts\AgiHandler;
+use Fperdomo\PhpAgi\Agi;
+
+class {{ class }} implements AgiHandler
+{
+    /**
+     * Handle the call.
+     *
+     * @param  array<int|string, mixed>  $parameters
+     */
+    public function handle(Agi $agi, array $parameters): void
+    {
+        $agi->answer();
+
+        //
+
+        $agi->hangup();
+    }
+}
